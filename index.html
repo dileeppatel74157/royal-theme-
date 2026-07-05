@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Royal Palace | Fine Dining, Weddings &amp; Celebrations</title>
+  <meta name="description" content="Experience royal dining, plan a dream sandstone wedding, or hold corporate banquets at the Hotel Royal Palace. Discover our historical courtyard, wedding packages, and luxury stays.">
+  
+  <!-- Preload fonts to avoid layout shifts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+  <!-- Custom Cinematic Cursor -->
+  <div id="custom-cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+    <div class="cursor-text">EXPLORE</div>
+  </div>
+
+  <!-- Cinematic Preloader -->
+  <div id="preloader">
+    <div class="preloader-background"></div>
+    <div class="preloader-content">
+      <div class="preloader-logo">
+        <span class="logo-serif">H</span>
+        <span class="logo-serif">R</span>
+        <span class="logo-serif">P</span>
+      </div>
+      <div class="preloader-text-wrap">
+        <p class="preloader-subtitle">ESTABLISHED 1911</p>
+        <h2 class="preloader-title">Hotel Royal Palace</h2>
+      </div>
+      <div class="preloader-progress-container">
+        <div class="preloader-progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="preloader-percentage" id="progress-percent">0%</div>
+    </div>
+    <!-- Shutter Mask Overlay -->
+    <div class="shutter-mask shutter-top"></div>
+    <div class="shutter-mask shutter-bottom"></div>
+  </div>
+
+  <!-- Ambient Sound System Hook -->
+  <div class="audio-control-wrap" id="audio-control" role="region" aria-label="Audio Controls">
+    <button class="audio-toggle-btn" id="audio-toggle" aria-pressed="false" aria-label="Unmute ambient background sound">
+      <div class="audio-bars">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+        <span class="bar bar-3"></span>
+        <span class="bar bar-4"></span>
+      </div>
+      <span class="audio-status-text">SOUND OFF</span>
+    </button>
+  </div>
+
+  <!-- Fullscreen Background Video & Cinematic Overlays -->
+  <video autoplay muted loop playsinline preload="auto" class="hero-video-bg">
+    <source src="/hero-video.mp4" type="video/mp4">
+  </video>
+  <div class="hero-video-overlay"></div>
+  <canvas id="ambient-particles"></canvas>
+
+  <!-- Main Floating Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-logo">
+      <a href="#hero-section" aria-label="Hotel Royal Palace Home">
+        <span class="logo-text-large">ROYAL PALACE</span>
+        <span class="logo-text-small">DINING &amp; CELEBRATIONS</span>
+      </a>
+    </div>
+    <nav class="nav-links" aria-label="Main Navigation">
+      <div class="nav-indicator" id="nav-indicator"></div>
+      <a href="#hero-section" class="nav-link active" data-index="0">Home</a>
+      <a href="#dining-section" class="nav-link" data-index="1">Dining</a>
+      <a href="#weddings-section" class="nav-link" data-index="2">Weddings</a>
+      <a href="#banquets-section" class="nav-link" data-index="3">Banquets</a>
+      <a href="#rooms-section" class="nav-link" data-index="4">Stay</a>
+      <a href="#gallery-section" class="nav-link" data-index="5">Gallery</a>
+      <a href="#booking-section" class="nav-link nav-btn-cta" data-index="6">Reserve</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </header>
+
+  <!-- Content Container (Direct Scroll Interface) -->
+  <main id="main-content">
+    
+    <!-- Section 1: Hero -->
+    <section class="hero-section" id="hero-section" aria-label="Hero Panel">
+      <div class="hero-content">
+        <p class="hero-tagline scroll-fade">A HERITAGE PALACE FOR LIFE'S OCCASIONS</p>
+        <h1 class="hero-title scroll-fade font-serif">Hotel Royal Palace</h1>
+        <p class="hero-subheading scroll-fade">Premium Restaurant &bull; Marriage Venue &bull; Banquet Hall</p>
+        <p class="hero-description scroll-fade">Experience authentic dining, unforgettable weddings, family celebrations, and elegant hospitality in one royal destination.</p>
+        
+        <div class="hero-cta-group scroll-fade">
+          <a href="#booking-section" class="btn-primary magnetic-btn form-trigger-btn" data-tab-select="dining">
+            <span class="btn-bg"></span>
+            <span class="btn-text">Reserve a Table</span>
+          </a>
+          <a href="#booking-section" class="btn-primary magnetic-btn form-trigger-btn" data-tab-select="wedding" style="margin-left: 15px;">
+            <span class="btn-bg"></span>
+            <span class="btn-text">Book a Wedding</span>
+          </a>
+        </div>
+        
+        <div class="hero-scroll-prompt scroll-fade">
+          <span class="scroll-mouse">
+            <span class="scroll-wheel"></span>
+          </span>
+          <span class="scroll-text">DISCOVER MORE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Fine Dining Experience -->
+    <section class="dining-section" id="dining-section" aria-label="Dining Experience">
+      <div class="section-container">
+        <div class="section-header">
+          <p class="section-subtitle">THE SHAHI COURT RESTAURANT</p>
+          <h2 class="section-title font-serif">Gastronomic Heritage</h2>
+        </div>
+        
+        <div class="dining-split-layout">
+          <div class="dining-visuals">
+            <div class="dining-image-panel main-panel" data-speed="0.8">
+              <img src="/images/Courtyard Dining Terrace.jpeg" alt="Courtyard Dining Terrace" class="dining-img main-img" loading="lazy">
+            </div>
+            <div class="dining-image-panel side-panel" data-speed="1.2">
+              <img src="/images/Gastronomic Heritage.jpeg" alt="Gastronomic Heritage" class="dining-img side-img" loading="lazy">
+            </div>
+          </div>
+          
+          <div class="dining-desc-wrap">
+            <p class="lead-paragraph">Dine surrounded by stained-glass arches and lit sandstone pillars, eating family recipes handed down by royal chefs.</p>
+            <p class="dining-paragraph">Our culinary team recreates the rich flavors of Awadhi, Mughlai, and traditional Indian cuisines, modernizing them for global standards. From private sandstone gazebos to central courtyard seating under hanging lights, experience an atmosphere that is as sensory as the food.</p>
+            
+            <div class="dining-menu-highlights">
+              <div class="menu-highlight-item">
+                <span class="highlight-title font-serif">Paneer Shahi Khas</span>
+                <span class="highlight-desc">Procedural cottage cheese cubes simmered in cashew-saffron gravy, finished with gold leaf.</span>
+              </div>
+              <div class="menu-highlight-item">
+                <span class="highlight-title font-serif">Avadhi Dum Biryani</span>
+                <span class="highlight-desc">Fragrant basmati rice and hand-ground spices slow-cooked under clay seals for twelve hours.</span>
+              </div>
+              <div class="menu-highlight-item">
+                <span class="highlight-title font-serif">Palace Shorba</span>
+                <span class="highlight-desc">A rich cardamom-scented vegetable broth cooked over copper vessels.</span>
+              </div>
+            </div>
+            
+            <a href="#booking-section" class="btn-primary magnetic-btn form-trigger-btn" data-tab-select="dining">
+              <span class="btn-bg"></span>
+              <span class="btn-text">RESERVE A TABLE</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Weddings & Marriage Packages -->
+    <section class="weddings-section" id="weddings-section" aria-label="Royal Weddings">
+      <div class="section-container">
+        <div class="section-header center-align">
+          <p class="section-subtitle">WEDDINGS &amp; CELEBRATIONS</p>
+          <h2 class="section-title font-serif">Royal Marriages</h2>
+        </div>
+        
+        <div class="weddings-packages-grid">
+          <!-- Package 1 -->
+          <article class="wedding-card tilt-card" aria-labelledby="wedding-1-title">
+            <div class="wedding-image-wrap">
+              <img src="/images/The Shahi Union.jpeg" alt="The Shahi Union Wedding Ceremony" class="wedding-img" loading="lazy">
+              <div class="card-glass-reflection"></div>
+            </div>
+            <div class="wedding-info">
+              <span class="wedding-tag">RECEPTIONS &amp; RITUALS</span>
+              <h3 id="wedding-1-title" class="font-serif">The Shahi Union</h3>
+              <p>A comprehensive wedding layout utilizing the full courtyard, grand Durbar hall, floral decorations, and dynamic catering menus.</p>
+              <a href="#booking-section" class="btn-secondary form-trigger-btn" data-tab-select="wedding">INQUIRE PACKAGE &rarr;</a>
+            </div>
+          </article>
+ 
+          <!-- Package 2 -->
+          <article class="wedding-card tilt-card" aria-labelledby="wedding-2-title">
+            <div class="wedding-image-wrap">
+              <img src="/images/Sangeet &amp; Mehendi Celebrations.jpeg" alt="Sangeet &amp; Mehendi Celebrations" class="wedding-img" loading="lazy">
+              <div class="card-glass-reflection"></div>
+            </div>
+            <div class="wedding-info">
+              <span class="wedding-tag">PRE-WEDDING MUSIC &amp; DANCE</span>
+              <h3 id="wedding-2-title" class="font-serif">Sangeet &amp; Mehendi Celebrations</h3>
+              <p>Bright setups in the sandstone gardens with live traditional musicians, customized buffet lanes, and guest lounges.</p>
+              <a href="#booking-section" class="btn-secondary form-trigger-btn" data-tab-select="wedding">INQUIRE PACKAGE &rarr;</a>
+            </div>
+          </article>
+ 
+          <!-- Package 3 -->
+          <article class="wedding-card tilt-card" aria-labelledby="wedding-3-title">
+            <div class="wedding-image-wrap">
+              <img src="/images/Haldi &amp; Garden Anniversaries.jpeg" alt="Haldi &amp; Garden Anniversaries" class="wedding-img" loading="lazy">
+              <div class="card-glass-reflection"></div>
+            </div>
+            <div class="wedding-info">
+              <span class="wedding-tag">INTIMATE GATHERINGS</span>
+              <h3 id="wedding-3-title" class="font-serif">Haldi &amp; Garden Anniversaries</h3>
+              <p>Minimalist, floral layouts designed in our private lawns for family rituals, anniversaries, and birthday milestones.</p>
+              <a href="#booking-section" class="btn-secondary form-trigger-btn" data-tab-select="wedding">INQUIRE PACKAGE &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Royal Banquet Experience -->
+    <section class="banquets-section" id="banquets-section" aria-label="Grand Banquets">
+      <div class="banquets-container">
+        <div class="banquets-text-wrap">
+          <p class="section-subtitle">THE DURBAR HALL</p>
+          <h2 class="banquets-title font-serif">State-of-the-Art Banquets</h2>
+          <p class="banquets-desc">Our grand Durbar Hall is constructed with double-height vaulted ceilings and stained-glass windows that paint the floor in colors. Equipped with premium sound arrays, staging infrastructure, customized seating layouts, and professional hospitality staff to support corporate meets or monumental family events.</p>
+          
+          <div class="banquet-amenity-highlights">
+            <div class="b-highlight">
+              <span class="b-icon">&bull;</span>
+              <span class="b-text">Seating for up to 450 guests</span>
+            </div>
+            <div class="b-highlight">
+              <span class="b-icon">&bull;</span>
+              <span class="b-text">Gourmet multi-cuisine live-counters</span>
+            </div>
+            <div class="b-highlight">
+              <span class="b-icon">&bull;</span>
+              <span class="b-text">Custom floral arrangements by artisans</span>
+            </div>
+          </div>
+          
+          <a href="#booking-section" class="btn-primary magnetic-btn form-trigger-btn" data-tab-select="banquet">
+            <span class="btn-bg"></span>
+            <span class="btn-text">BOOK BANQUET HALL</span>
+          </a>
+        </div>
+        
+        <div class="banquets-visuals">
+          <div class="banquet-img-wrap" id="banquet-img-trigger">
+            <img src="/images/State-of-the-Art Banquets.jpeg" alt="Durbar Banquet Hall" class="banquet-img" loading="lazy">
+            <div class="banquet-badge font-serif">450+ CAPACITY</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Luxury Rooms (Stay After the Celebration - Supporting Service) -->
+    <section class="rooms-section" id="rooms-section" aria-label="Luxury Accommodation">
+      <div class="section-container">
+        <div class="section-header">
+          <p class="section-subtitle">ACCOMMODATION</p>
+          <h2 class="section-title font-serif">Stay After the Celebration</h2>
+          <p class="section-desc" style="max-width: 600px; margin-top: 15px; color: rgba(244,239,230,0.7); line-height: 1.6;">We offer limited heritage suites and residency chambers to comfortably house your wedding guests, family members, or event attendees, complete with private butlers.</p>
+        </div>
+
+        <div class="rooms-mini-grid">
+          <!-- Room item 1 -->
+          <div class="room-mini-card">
+            <div class="room-mini-image-wrap">
+              <img src="/images/The Imperial Chamber.jpeg" alt="The Imperial Chamber Suite" class="room-mini-img" loading="lazy">
+            </div>
+            <div class="room-mini-info">
+              <h3 class="font-serif">The Imperial Chamber</h3>
+              <p>Premium teakwood panels, high arched windows, and direct courtyard vistas.</p>
+              <span class="room-mini-price">COMPLEMENTARY PACKAGES AVAILABLE</span>
+            </div>
+          </div>
+
+          <!-- Room item 2 -->
+          <div class="room-mini-card">
+            <div class="room-mini-image-wrap">
+              <img src="/images/The Royal Heritage Sanctum.jpeg" alt="The Royal Heritage Sanctum Suite" class="room-mini-img" loading="lazy">
+            </div>
+            <div class="room-mini-info">
+              <h3 class="font-serif">The Royal Heritage Sanctum</h3>
+              <p>Extensive master bedroom with sandstone terrace balconies overlooking the gardens.</p>
+              <span class="room-mini-price">COMPLEMENTARY PACKAGES AVAILABLE</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="rooms-cta-wrapper" style="margin-top: 50px; text-align: center;">
+          <a href="#booking-section" class="btn-secondary form-trigger-btn" data-tab-select="stay">Book Rooms for Event Guests &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Guest Reviews & Testimonials (Expanded Grouped Categories) -->
+    <section class="testimonials-section" id="testimonials-section" aria-label="Guest Reviews">
+      <div class="section-container">
+        <div class="section-header center-align">
+          <p class="section-subtitle">TRUSTED REPUTATION</p>
+          <h2 class="section-title font-serif">Whispers of Grandeur</h2>
+          <div class="google-badge-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="badge-text">4.9 / 5 Rating on Google (1,240+ reviews)</span>
+          </div>
+        </div>
+
+        <!-- Review Categories Tab Navigation -->
+        <div class="reviews-categories-tabs" role="tablist" aria-label="Review Categories">
+          <button class="review-tab-btn active" role="tab" aria-selected="true" data-category="restaurant">RESTAURANT</button>
+          <button class="review-tab-btn" role="tab" aria-selected="false" data-category="wedding">WEDDINGS</button>
+          <button class="review-tab-btn" role="tab" aria-selected="false" data-category="banquet">BANQUETS</button>
+          <button class="review-tab-btn" role="tab" aria-selected="false" data-category="rooms">ROOM STAYS</button>
+        </div>
+
+        <div class="testimonials-slider-container">
+          <div class="testimonials-slider" id="testimonials-slider">
+            
+            <!-- Restaurant reviews category -->
+            <div class="testimonial-card active" data-cat="restaurant">
+              <div class="testimonial-content">
+                <p class="testimonial-quote font-serif">"The Dum Biryani at The Shahi Court was outstanding. Eating beneath the glowing lanterns of the sandstone courtyard felt like dining in an emperor's garden."</p>
+                <div class="testimonial-author">
+                  <span class="author-name font-serif">Lady Genevieve Cavendish</span>
+                  <span class="author-role">Culinary Curator, London</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Wedding reviews category -->
+            <div class="testimonial-card" data-cat="wedding">
+              <div class="testimonial-content">
+                <p class="testimonial-quote font-serif">"We planned our sangeet and reception here. The sandstone archways, structural floral decorations, and the warm lights created a magical heritage wedding backdrop."</p>
+                <div class="testimonial-author">
+                  <span class="author-name font-serif">Aarav &amp; Meera Sharma</span>
+                  <span class="author-role">Wedding Couple, Mumbai</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Banquet reviews category -->
+            <div class="testimonial-card" data-cat="banquet">
+              <div class="testimonial-content">
+                <p class="testimonial-quote font-serif">"Our corporate award banquet was held in the Durbar Hall. The vaulted ceilings, staging coordination, and catering logistics were managed perfectly by the palace concierges."</p>
+                <div class="testimonial-author">
+                  <span class="author-name font-serif">Alistair Sterling</span>
+                  <span class="author-role">Director, Sterling Global</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rooms reviews category -->
+            <div class="testimonial-card" data-cat="rooms">
+              <div class="testimonial-content">
+                <p class="testimonial-quote font-serif">"Staying in the Imperial Chamber after the wedding festivities concluded was a relief. The Burmese teak wood, high ceilings, and butler service made us feel truly royal."</p>
+                <div class="testimonial-author">
+                  <span class="author-name font-serif">Marc-Antoine Rossi</span>
+                  <span class="author-role">Event Guest, Milan</span>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Gallery (with Filter Sorting) -->
+    <section class="gallery-section" id="gallery-section" aria-label="Palace Gallery">
+      <div class="section-container">
+        <div class="section-header center-align">
+          <p class="section-subtitle">THE CHRONICLE</p>
+          <h2 class="section-title font-serif">Visual Majesty</h2>
+          
+          <!-- Category filters -->
+          <div class="gallery-filters-wrap" id="gallery-filters" role="group" aria-label="Filter gallery by category">
+            <button class="gallery-filter-btn active" data-filter="all">ALL</button>
+            <button class="gallery-filter-btn" data-filter="restaurant">RESTAURANT</button>
+            <button class="gallery-filter-btn" data-filter="food">FOOD</button>
+            <button class="gallery-filter-btn" data-filter="wedding">WEDDINGS</button>
+            <button class="gallery-filter-btn" data-filter="banquet">BANQUETS</button>
+            <button class="gallery-filter-btn" data-filter="rooms">ROOMS</button>
+          </div>
+        </div>
+
+        <div class="gallery-masonry" id="gallery-grid">
+          <!-- Item 1 (Restaurant) -->
+          <div class="gallery-item size-tall filter-item restaurant" tabindex="0" aria-label="View courtyard dining area" role="button">
+            <img src="/images/Courtyard Dining Terrace.jpeg" alt="Courtyard Dining Terrace" class="gallery-img" loading="lazy">
+            <div class="gallery-caption font-serif">Courtyard Dining Terrace</div>
+          </div>
+          <!-- Item 2 (Food) -->
+          <div class="gallery-item size-wide filter-item food" tabindex="0" aria-label="View Shahi Biryani plate" role="button">
+            <img src="/images/Royal Awadhi Biryani.jpeg" alt="Royal Awadhi Biryani" class="gallery-img" loading="lazy">
+            <div class="gallery-caption font-serif">Royal Awadhi Biryani</div>
+          </div>
+          <!-- Item 3 (Weddings) -->
+          <div class="gallery-item filter-item wedding" tabindex="0" aria-label="View flower mandap decoration" role="button">
+            <img src="/images/Garden Mandap Setup.jpeg" alt="Garden Mandap Setup" class="gallery-img" loading="lazy">
+            <div class="gallery-caption font-serif">Garden Mandap Setup</div>
+          </div>
+          <!-- Item 4 (Banquets) -->
+          <div class="gallery-item size-tall filter-item banquet" tabindex="0" aria-label="View Durbar Hall seating" role="button">
+            <img src="/images/Durbar Banquet Hall.jpeg" alt="Durbar Banquet Hall" class="gallery-img" loading="lazy">
+            <div class="gallery-caption font-serif">Durbar Banquet Hall</div>
+          </div>
+          <!-- Item 5 (Rooms) -->
+          <div class="gallery-item filter-item rooms" tabindex="0" aria-label="View suite bed" role="button">
+            <img src="/images/Chamber Bed Canopy.jpeg" alt="Chamber Bed Canopy" class="gallery-img" loading="lazy">
+            <div class="gallery-caption font-serif">Chamber Bed Canopy</div>
+          </div>
+          <!-- Item 6 (Food) -->
+          <div class="gallery-item size-wide filter-item food" tabindex="0" aria-label="View Paneer Shahi Khas" role="button">
+            <img src="/images/Paneer Shahi Khas.jpeg" alt="Paneer Shahi Khas" class="gallery-img" loading="lazy">
+            <div class="gallery-caption font-serif">Paneer Shahi Khas</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Overlay -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Lightbox">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close Lightbox">&times;</button>
+      <div class="lightbox-content">
+        <img src="" alt="Lightbox View" class="lightbox-img" id="lightbox-image">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+    </div>
+
+    <!-- Section 9: Bespoke Multi-Reservation Dashboard -->
+    <section class="booking-section" id="booking-section" aria-label="Reservations Portal">
+      <div class="booking-container">
+        <div class="booking-info-panel">
+          <p class="section-subtitle">RESERVATIONS &amp; QUERIES</p>
+          <h2 class="booking-title font-serif">Book Palace Occasions</h2>
+          <p class="booking-lead">Secure tables at *The Shahi Court*, enquire about custom marriage packages in the Sandstone Gardens, reserve banquet halls, or request guest rooms for celebrations.</p>
+          
+          <ul class="booking-benefits">
+            <li><span class="check-icon">&bull;</span> Personalized menu tastings for event organizers</li>
+            <li><span class="check-icon">&bull;</span> Live decorative mapping for mandaps &amp; stages</li>
+            <li><span class="check-icon">&bull;</span> Curated architectural history tours for wedding parties</li>
+          </ul>
+        </div>
+
+        <div class="booking-form-panel">
+          <!-- Form Tab Selectors -->
+          <div class="form-tabs-container" role="tablist" aria-label="Form Tabs">
+            <button type="button" class="form-tab-btn active" role="tab" aria-selected="true" data-form="dining">TABLE</button>
+            <button type="button" class="form-tab-btn" role="tab" aria-selected="false" data-form="wedding">WEDDING</button>
+            <button type="button" class="form-tab-btn" role="tab" aria-selected="false" data-form="banquet">BANQUET</button>
+            <button type="button" class="form-tab-btn" role="tab" aria-selected="false" data-form="stay">ROOM STAY</button>
+          </div>
+
+          <form class="luxury-form" id="booking-form" action="#" method="POST">
+            <!-- Dynamic Form Field Content wrapper (JS replaces elements) -->
+            <div id="dynamic-form-fields">
+              <!-- Default: Restaurant Table fields -->
+              <div class="form-row">
+                <div class="form-group floating-label-group">
+                  <input type="text" id="guest-name" name="name" required placeholder=" " autocomplete="name">
+                  <label for="guest-name">FULL NAME</label>
+                  <span class="form-line"></span>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group floating-label-group">
+                  <input type="email" id="guest-email" name="email" required placeholder=" " autocomplete="email">
+                  <label for="guest-email">EMAIL ADDRESS</label>
+                  <span class="form-line"></span>
+                </div>
+              </div>
+
+              <div class="form-row split-row">
+                <div class="form-group floating-label-group">
+                  <select id="dining-area" name="area" required aria-label="Dining Area Selector">
+                    <option value="" disabled selected hidden></option>
+                    <option value="courtyard">COURTYARD TERRACE</option>
+                    <option value="private-gazebo">PRIVATE GAZEBO</option>
+                    <option value="hall">MAIN STAINED GLASS HALL</option>
+                  </select>
+                  <label for="dining-area">DINING ZONE</label>
+                  <span class="form-line"></span>
+                </div>
+
+                <div class="form-group floating-label-group">
+                  <input type="number" id="guest-count" name="guests" min="1" max="25" required placeholder=" " aria-label="Number of Guests">
+                  <label for="guest-count">GUESTS COUNT</label>
+                  <span class="form-line"></span>
+                </div>
+              </div>
+
+              <div class="form-row split-row">
+                <div class="form-group floating-label-group">
+                  <input type="date" id="reserve-date" name="date" required placeholder=" " aria-label="Reservation Date">
+                  <label for="reserve-date" class="date-label">RESERVATION DATE</label>
+                  <span class="form-line"></span>
+                </div>
+
+                <div class="form-group floating-label-group">
+                  <input type="time" id="reserve-time" name="time" required placeholder=" " aria-label="Reservation Time">
+                  <label for="reserve-time" class="date-label">RESERVATION TIME</label>
+                  <span class="form-line"></span>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary form-submit-btn magnetic-btn">
+              <span class="btn-bg"></span>
+              <span class="btn-text" id="submit-btn-text">SUBMIT TABLE INQUIRY</span>
+            </button>
+          </form>
+          
+          <div class="form-success-overlay" id="form-success-overlay">
+            <div class="success-content">
+              <span class="success-icon">&check;</span>
+              <h3 class="font-serif">Inquiry Registered</h3>
+              <p>Your request has been sent. The Palace Concierge Team is reviewing details and will contact you shortly.</p>
+              <button class="btn-secondary" id="success-close-btn">Return</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Dark Cinematic Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <!-- Info Column -->
+      <div class="footer-column footer-info">
+        <h3 class="footer-logo font-serif">HOTEL ROYAL PALACE</h3>
+        <p class="footer-desc">A preserve of imperial heritage, blending traditional architecture with modern digital motion designs.</p>
+        <p class="footer-copyright">&copy; 2026 Hotel Royal Palace. All rights reserved.</p>
+      </div>
+
+      <!-- Links Column -->
+      <div class="footer-column footer-links">
+        <h4 class="footer-heading font-serif">NAVIGATION</h4>
+        <ul class="footer-links-list">
+          <li><a href="#hero-section">Home</a></li>
+          <li><a href="#entrance-section">Royal Entrance</a></li>
+          <li><a href="#dining-section">Dining Terrace</a></li>
+          <li><a href="#weddings-section">Weddings</a></li>
+          <li><a href="#banquets-section">Banquets</a></li>
+          <li><a href="#booking-section">Reservation</a></li>
+        </ul>
+      </div>
+
+      <!-- Map Route / Location Column -->
+      <div class="footer-column footer-map">
+        <h4 class="footer-heading font-serif">PALACE LOCATION</h4>
+        <p class="footer-address">12 Rajpath Boulevard, Singhai Palace Gardens</p>
+        
+        <!-- Animated Drawing SVG Map -->
+        <div class="map-svg-container" aria-label="Map to Hotel Royal Palace">
+          <svg viewBox="0 0 300 150" class="footer-map-svg">
+            <defs>
+              <linearGradient id="map-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#D95D39" />
+              </linearGradient>
+            </defs>
+            <!-- Map road grids (thin dark paths) -->
+            <path d="M10 20 L290 20 M10 60 L290 60 M10 110 L290 110 M50 10 L50 140 M150 10 L150 140 M240 10 L240 140" stroke="#1c2b3d" stroke-width="1.5" fill="none" />
+            <!-- Draw-in animated route path to the hotel -->
+            <path id="route-path" d="M10 20 L50 20 L50 110 L240 110" stroke="url(#map-gradient)" stroke-width="3" fill="none" stroke-dasharray="300" stroke-dashoffset="300" />
+            <!-- Map Pin Indicator (Pulsing Circle) -->
+            <circle cx="240" cy="110" r="10" fill="#D95D39" opacity="0.3" class="pulsing-radar" />
+            <circle cx="240" cy="110" r="4" fill="#D4AF37" />
+            <!-- Text Label -->
+            <text x="180" y="98" fill="#F4EFE6" font-size="10" font-family="'Inter', sans-serif" letter-spacing="1">THE PALACE</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Import JS Module via Vite -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
